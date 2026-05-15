@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>APEX Performance — Elite Fitness, Durban &amp; Johannesburg</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{--black:#080808;--dark:#111;--panel:#191919;--e:#E8FF00;--white:#F5F5F5;--gray:#888;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Barlow',sans-serif;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:200;padding:18px 56px;display:flex;justify-content:space-between;align-items:center;background:rgba(8,8,8,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(232,255,0,.1);}
+.logo{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;letter-spacing:6px;color:var(--e);text-transform:uppercase;text-decoration:none;}
+.logo span{color:var(--white);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{color:var(--white);text-decoration:none;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;opacity:.6;transition:all .2s;}
+.nav-links a:hover{opacity:1;color:var(--e);}
+.nav-btn{background:var(--e);color:var(--black);padding:11px 26px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);}
+.nav-btn:hover{background:#fff;}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hbg span{display:block;width:24px;height:2px;background:var(--e);}
+.mob-menu{display:none;position:fixed;inset:0;background:rgba(8,8,8,.99);z-index:300;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+.mob-menu.open{display:flex;}
+.mob-menu a{color:var(--white);text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;letter-spacing:6px;text-transform:uppercase;}
+.mob-menu a:hover{color:var(--e);}
+.mob-x{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--e);font-size:28px;cursor:pointer;line-height:1;}
+
+/* HERO */
+.hero{height:100vh;min-height:580px;position:relative;display:flex;align-items:flex-end;padding:0 56px 72px;overflow:hidden;}
+.h-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800&q=80') center/cover;filter:brightness(.32) saturate(.5);}
+.h-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(8,8,8,.7) 0%,transparent 60%),linear-gradient(to top,rgba(8,8,8,.92) 0%,transparent 60%);}
+.h-cnt{position:relative;z-index:2;max-width:700px;}
+.h-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(232,255,0,.1);border:1px solid rgba(232,255,0,.3);padding:7px 18px;margin-bottom:24px;}
+.h-dot{width:6px;height:6px;background:var(--e);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0;}
+.h-pill span{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--e);font-weight:500;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.h-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(80px,14vw,200px);font-weight:900;text-transform:uppercase;line-height:.85;letter-spacing:-2px;}
+.outline{-webkit-text-stroke:1px rgba(232,255,0,.5);color:transparent;}
+.h-sub{font-size:15px;font-weight:300;opacity:.6;max-width:440px;line-height:1.7;margin:20px 0 32px;}
+.h-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-e{background:var(--e);color:var(--black);padding:16px 40px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:4px;text-transform:uppercase;border:none;cursor:pointer;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:all .2s;}
+.btn-e:hover{background:#fff;}
+.btn-gh{background:transparent;color:var(--white);padding:16px 40px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:4px;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);cursor:pointer;transition:all .2s;}
+.btn-gh:hover{border-color:var(--e);color:var(--e);}
+
+/* TICKER */
+.ticker{background:var(--e);padding:12px 0;overflow:hidden;}
+.ticker-track{display:flex;white-space:nowrap;animation:tick 22s linear infinite;}
+.ticker-item{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--black);padding:0 28px;}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* STATS */
+.stats{background:var(--dark);display:grid;grid-template-columns:repeat(4,1fr);gap:1px;}
+.stat{padding:44px 32px;background:var(--panel);text-align:center;border:1px solid rgba(255,255,255,.04);transition:border-color .3s;}
+.stat:hover{border-color:rgba(232,255,0,.2);}
+.stat-n{font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:900;color:var(--e);line-height:1;letter-spacing:-2px;}
+.stat-l{font-size:10px;letter-spacing:4px;text-transform:uppercase;opacity:.4;margin-top:8px;}
+
+/* CLASSES */
+.classes{padding:88px 56px;background:var(--black);}
+.s-tag{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--e);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.s-tag::before{content:'//';opacity:.5;}
+.s-h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(48px,6vw,80px);font-weight:900;text-transform:uppercase;letter-spacing:-1px;line-height:.95;margin-bottom:52px;}
+.classes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.class-card{background:var(--panel);border:1px solid rgba(255,255,255,.05);padding:36px 32px;position:relative;overflow:hidden;cursor:pointer;transition:all .3s;}
+.class-card::before{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--e);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.class-card:hover{background:#1F1F1F;transform:translateY(-4px);}
+.class-card:hover::before{transform:scaleX(1);}
+.class-num{font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:900;color:rgba(232,255,0,.06);position:absolute;top:12px;right:16px;line-height:1;}
+.c-icon{font-size:28px;margin-bottom:16px;}
+.c-name{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;}
+.c-desc{font-size:13px;opacity:.5;line-height:1.7;font-weight:300;margin-bottom:16px;}
+.c-tag{display:inline-block;padding:3px 10px;border:1px solid rgba(232,255,0,.3);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--e);}
+
+/* SCHEDULE STRIP */
+.schedule{background:var(--dark);padding:80px 56px;}
+.sched-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.sched-text .s-tag{margin-bottom:14px;}
+.sched-h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(40px,5vw,64px);font-weight:900;text-transform:uppercase;line-height:.95;margin-bottom:24px;}
+.sched-p{font-size:15px;font-weight:300;opacity:.55;line-height:1.75;margin-bottom:36px;}
+.sched-table{width:100%;}
+.sched-table tr{border-bottom:1px solid rgba(255,255,255,.06);}
+.sched-table td{padding:14px 0;font-size:14px;}
+.sched-table td:first-child{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--e);width:120px;}
+.sched-table td:last-child{opacity:.55;text-align:right;}
+
+/* PRICING */
+.pricing{padding:88px 56px;background:var(--black);}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:52px;background:rgba(255,255,255,.05);}
+.plan{background:var(--dark);padding:44px;border:1px solid rgba(255,255,255,.04);}
+.plan.featured{background:var(--e);color:var(--black);}
+.plan-name{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:5px;text-transform:uppercase;margin-bottom:20px;opacity:.6;}
+.plan-price{font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:900;line-height:1;letter-spacing:-2px;margin-bottom:4px;}
+.plan-period{font-size:12px;opacity:.5;margin-bottom:28px;}
+.plan-features{list-style:none;margin-bottom:28px;}
+.plan-features li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;opacity:.7;display:flex;align-items:center;gap:8px;}
+.plan.featured .plan-features li{border-bottom-color:rgba(0,0,0,.1);}
+.plan-features li::before{content:'→';color:var(--e);font-size:11px;flex-shrink:0;}
+.plan.featured .plan-features li::before{color:var(--black);}
+.plan-btn{width:100%;padding:14px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;letter-spacing:4px;text-transform:uppercase;cursor:pointer;border:none;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);}
+.plan-btn.dark{background:var(--e);color:var(--black);}
+.plan-btn.dark:hover{background:#fff;}
+.plan-btn.light{background:var(--black);color:var(--e);}
+.plan-btn.light:hover{background:#111;}
+
+/* LOCATIONS */
+.locations{background:var(--dark);padding:80px 56px;display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.loc-card{background:var(--panel);padding:52px 48px;position:relative;overflow:hidden;}
+.loc-card::after{content:'';position:absolute;top:0;left:0;bottom:0;width:2px;background:var(--e);}
+.loc-city{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;text-transform:uppercase;letter-spacing:-1px;color:var(--e);line-height:1;margin-bottom:8px;}
+.loc-area{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:4px;text-transform:uppercase;opacity:.6;margin-bottom:24px;}
+.loc-details{display:flex;flex-direction:column;gap:10px;}
+.loc-detail{font-size:14px;opacity:.5;display:flex;align-items:center;gap:10px;}
+
+/* FOOTER */
+footer{background:var(--dark);border-top:1px solid rgba(232,255,0,.1);padding:56px 56px 36px;}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:28px;}
+.ft-logo{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;letter-spacing:6px;color:var(--e);text-transform:uppercase;margin-bottom:14px;}
+.ft-desc{font-size:13px;opacity:.4;line-height:1.8;font-weight:300;max-width:260px;}
+.ft-col h4{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:5px;color:var(--e);text-transform:uppercase;margin-bottom:18px;}
+.ft-col a{display:block;font-size:13px;opacity:.45;text-decoration:none;color:var(--white);line-height:2.4;transition:opacity .2s;}
+.ft-col a:hover{opacity:1;color:var(--e);}
+.ft-bot{display:flex;justify-content:space-between;font-size:11px;opacity:.3;letter-spacing:1px;flex-wrap:wrap;gap:8px;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .classes-grid{grid-template-columns:repeat(2,1fr);}
+  .ft-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:860px){
+  nav{padding:16px 24px;}
+  .nav-links,.nav-btn{display:none;} .hbg{display:flex;}
+  .hero{padding:0 24px 56px;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .sched-inner{grid-template-columns:1fr;}
+  .pricing-grid{grid-template-columns:1fr;gap:12px;background:transparent;}
+  .plan{border:1px solid rgba(255,255,255,.06);}
+  .locations{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  nav{padding:14px 16px;}
+  .hero{padding:0 16px 48px;}
+  .h-title{font-size:clamp(60px,18vw,100px);}
+  .h-btns{flex-direction:column;}
+  .btn-e,.btn-gh{width:100%;text-align:center;clip-path:none;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .stat{padding:28px 16px;}
+  .stat-n{font-size:44px;}
+  .classes{padding:64px 16px;}
+  .classes-grid{grid-template-columns:1fr;}
+  .schedule{padding:64px 16px;}
+  .pricing{padding:64px 16px;}
+  .locations{padding:0;}
+  .loc-card{padding:40px 24px;}
+  footer{padding:48px 16px 28px;}
+  .ft-top{grid-template-columns:1fr;gap:28px;}
+  .ft-bot{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-x" onclick="closeMob()">✕</button>
+  <a href="#classes" onclick="closeMob()">Classes</a>
+  <a href="#pricing" onclick="closeMob()">Pricing</a>
+  <a href="#locations" onclick="closeMob()">Locations</a>
+  <button class="btn-e" onclick="closeMob();document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Join Now</button>
+</div>
+
+<nav>
+  <a class="logo" href="#">APEX<span> Performance</span></a>
+  <ul class="nav-links">
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#">Schedule</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Join Now</button>
+  <button class="hbg" onclick="openMob()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="h-bg"></div><div class="h-ov"></div>
+  <div class="h-cnt">
+    <div class="h-pill"><div class="h-dot"></div><span>Now Open — Umhlanga, Durban &amp; Sandton, Joburg</span></div>
+    <h1 class="h-title">
+      <div class="outline">Break</div>
+      <div>Every</div>
+      <div class="outline">Limit</div>
+    </h1>
+    <p class="h-sub">South Africa's most elite performance training facility. Expert coaching, cutting-edge equipment, zero compromises.</p>
+    <div class="h-btns">
+      <button class="btn-e" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Start Free Trial</button>
+      <button class="btn-gh" onclick="document.getElementById('classes').scrollIntoView({behavior:'smooth'})">View Classes</button>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">APEX Performance ·</span><span class="ticker-item">Train Hard ·</span><span class="ticker-item">No Limits ·</span><span class="ticker-item">Push Further ·</span><span class="ticker-item">Elite Coaching ·</span><span class="ticker-item">Durban · Joburg ·</span><span class="ticker-item">Results Driven ·</span>
+    <span class="ticker-item">APEX Performance ·</span><span class="ticker-item">Train Hard ·</span><span class="ticker-item">No Limits ·</span><span class="ticker-item">Push Further ·</span><span class="ticker-item">Elite Coaching ·</span><span class="ticker-item">Durban · Joburg ·</span><span class="ticker-item">Results Driven ·</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-n">8K+</div><div class="stat-l">Members</div></div>
+  <div class="stat"><div class="stat-n">96%</div><div class="stat-l">Retention Rate</div></div>
+  <div class="stat"><div class="stat-n">52</div><div class="stat-l">Classes / Week</div></div>
+  <div class="stat"><div class="stat-n">18+</div><div class="stat-l">Elite Trainers</div></div>
+</div>
+
+<!-- CLASSES -->
+<section id="classes" class="classes">
+  <div class="s-tag">What We Offer</div>
+  <h2 class="s-h1">Elite<br>Classes</h2>
+  <div class="classes-grid">
+    <div class="class-card"><div class="class-num">01</div><div class="c-icon">⚡</div><div class="c-name">HIIT X</div><p class="c-desc">High-intensity interval training pushed to the absolute limit. 45 minutes that redefines your ceiling.</p><span class="c-tag">High Intensity</span></div>
+    <div class="class-card"><div class="class-num">02</div><div class="c-icon">🥊</div><div class="c-name">Boxing</div><p class="c-desc">Technical boxing from ex-professional trainers. Build power, speed and unbreakable mental toughness.</p><span class="c-tag">Combat</span></div>
+    <div class="class-card"><div class="class-num">03</div><div class="c-icon">🏋️</div><div class="c-name">Power Lift</div><p class="c-desc">Olympic lifting and strength training guided by certified strength and conditioning coaches.</p><span class="c-tag">Strength</span></div>
+    <div class="class-card"><div class="class-num">04</div><div class="c-icon">🧘</div><div class="c-name">Mobility</div><p class="c-desc">Deep stretching and movement therapy to maximise recovery, prevent injury and restore balance.</p><span class="c-tag">Recovery</span></div>
+    <div class="class-card"><div class="class-num">05</div><div class="c-icon">🚴</div><div class="c-name">Cycle Pro</div><p class="c-desc">Immersive indoor cycling sessions synced to music. 60 minutes, full burn, no excuses.</p><span class="c-tag">Cardio</span></div>
+    <div class="class-card"><div class="class-num">06</div><div class="c-icon">🤸</div><div class="c-name">Gymnastics</div><p class="c-desc">Functional movement, rings, bars and bodyweight mastery for athletes at every level.</p><span class="c-tag">Skills</span></div>
+  </div>
+</section>
+
+<!-- SCHEDULE STRIP -->
+<section class="schedule">
+  <div class="sched-inner">
+    <div class="sched-text">
+      <div class="s-tag">Weekly Schedule</div>
+      <h2 class="sched-h2">Train On<br>Your Terms</h2>
+      <p class="sched-p">With 52 classes per week across both facilities, there's always a session that fits your day. Book via our app — slots fill fast.</p>
+      <button class="btn-e">Download App</button>
+    </div>
+    <div>
+      <table class="sched-table">
+        <tr><td>Mon – Fri</td><td>05:30 – 21:00</td></tr>
+        <tr><td>Saturday</td><td>06:00 – 18:00</td></tr>
+        <tr><td>Sunday</td><td>07:00 – 14:00</td></tr>
+        <tr><td>Public Hols</td><td>07:00 – 12:00</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing">
+  <div class="s-tag">Membership</div>
+  <h2 class="s-h1">Choose Your<br>Plan</h2>
+  <div class="pricing-grid">
+    <div class="plan">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">R 599</div>
+      <div class="plan-period">per month</div>
+      <ul class="plan-features">
+        <li>Access to all classes</li>
+        <li>Locker room &amp; showers</li>
+        <li>App scheduling</li>
+        <li>2 PT sessions / month</li>
+      </ul>
+      <button class="plan-btn dark">Choose Plan</button>
+    </div>
+    <div class="plan featured">
+      <div class="plan-name">Elite — Most Popular</div>
+      <div class="plan-price">R 999</div>
+      <div class="plan-period">per month</div>
+      <ul class="plan-features">
+        <li>Everything in Starter</li>
+        <li>Unlimited classes</li>
+        <li>Nutrition consultation</li>
+        <li>Priority class booking</li>
+        <li>6 PT sessions / month</li>
+      </ul>
+      <button class="plan-btn light">Get Started →</button>
+    </div>
+    <div class="plan">
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">R 1 499</div>
+      <div class="plan-period">per month</div>
+      <ul class="plan-features">
+        <li>Everything in Elite</li>
+        <li>Unlimited PT sessions</li>
+        <li>Body composition scans</li>
+        <li>Recovery suite access</li>
+        <li>Guest passes × 4</li>
+      </ul>
+      <button class="plan-btn dark">Choose Plan</button>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section id="locations" class="locations">
+  <div class="loc-card">
+    <div class="loc-city">Durban</div>
+    <div class="loc-area">Umhlanga Ridge</div>
+    <div class="loc-details">
+      <div class="loc-detail">📍 Gateway Business Park, Umhlanga, 4319</div>
+      <div class="loc-detail">📞 +27 31 940 5500</div>
+      <div class="loc-detail">🕐 Mon–Fri: 05:30–21:00 · Sat: 06:00–18:00</div>
+      <div class="loc-detail">🅿️ Free parking on site</div>
+    </div>
+  </div>
+  <div class="loc-card">
+    <div class="loc-city">Joburg</div>
+    <div class="loc-area">Sandton</div>
+    <div class="loc-details">
+      <div class="loc-detail">📍 Sandton City Office Park, Sandton, 2196</div>
+      <div class="loc-detail">📞 +27 11 883 5500</div>
+      <div class="loc-detail">🕐 Mon–Fri: 05:30–21:00 · Sat: 06:00–18:00</div>
+      <div class="loc-detail">🅿️ Basement parking available</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div>
+      <div class="ft-logo">APEX</div>
+      <p class="ft-desc">South Africa's most elite performance training facility. Durban and Johannesburg. No excuses. No limits. Just results.</p>
+    </div>
+    <div class="ft-col">
+      <h4>Training</h4>
+      <a href="#">All Classes</a><a href="#">Personal Training</a><a href="#">Group Sessions</a><a href="#">Online Coaching</a>
+    </div>
+    <div class="ft-col">
+      <h4>Facilities</h4>
+      <a href="#">Gym Floor</a><a href="#">Boxing Ring</a><a href="#">Cycle Studio</a><a href="#">Recovery Suite</a>
+    </div>
+    <div class="ft-col">
+      <h4>Info</h4>
+      <a href="#">Membership</a><a href="#">Schedule</a><a href="#">About Us</a><a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>© 2024 APEX Performance (Pty) Ltd. All rights reserved.</span>
+    <span>Built by Tri Tech Solutions</span>
+  </div>
+</footer>
+
+<script>
+function openMob(){document.getElementById('mobMenu').classList.add('open');}
+function closeMob(){document.getElementById('mobMenu').classList.remove('open');}
+</script>
+</body>
+</html>
